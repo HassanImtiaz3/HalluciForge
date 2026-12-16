@@ -7,9 +7,11 @@ Text-only map of HalluciForge 0.3.0, checked against the files in `src/`. All th
  import { run }              ├─ halluciforge <tool>   JSON args on stdin ──► run()
    from "halluciforge"       ├─ halluciforge tools    prints schemas ◄────── src/tools.mjs
  (package exports            └─ halluciforge mcp      legacy JSON-RPC over stdio
-  src/core.mjs)                                        ├─ tools/list ◄─────── src/tools.mjs
-      │                                                └─ tools/call ──► run()
-      │                                                          │
+  src/core.mjs)                                        ├─ initialize  (required first)
+      │                                                ├─ ping
+      │                                                ├─ tools/list ◄─────── src/tools.mjs   ) rejected with
+      │                                                └─ tools/call ──► run()                ) -32002 "Initialize
+      │                                                          │                             ) first" otherwise
       └───────────────────────────┬──────────────────────────────┘
                                   ▼
  src/core.mjs  run(name, args): pure core, stateless, no network, no persistence
@@ -20,7 +22,7 @@ Text-only map of HalluciForge 0.3.0, checked against the files in `src/`. All th
                                 ├─ hf_epistemic_split ► src/epistemic-split.mjs
                                 └─ hf_provenance links ► src/evidence-links.mjs
 
- src/tools.mjs: 8 core schemas + innovationTools (13) = 21 tool schemas
+ src/tools.mjs: 8 core schemas + innovationTools (13) = 21 tool schemas (0.3.0 snapshot; counts may change in later releases)
  src/paired-summary.mjs: internal helper for bench/frozen-pairs.mjs, not a tool
 ```
 
@@ -29,6 +31,7 @@ Text-only map of HalluciForge 0.3.0, checked against the files in `src/`. All th
 - Callers supply every input. The core validates and structures it, and never fetches, executes or stores anything.
 - Assessments return `verified: false`. Reported support is not verification.
 - The MCP server is an experimental legacy stdio transport over the same dispatcher, not a separate implementation.
+- MCP clients must call `initialize` before `tools/list` or `tools/call`; any other method sent first is rejected with `-32002 "Initialize first"` (`src/cli.mjs`).
 
 ## Check it yourself
 
