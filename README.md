@@ -80,4 +80,4 @@ Reported support is not truth. Caller-supplied identity and source are not authe
 ## Roadmap
 Independent evidence adapters and authentication, richer model adapters and qualitative evidence, external evaluation sets, modern MCP interoperability and optional Reverseport/Godotwright adapters. Keep integrations optional and prove utility across domains before claiming improvement.
 
-[Research and design notes](docs/research.md) | [MIT](LICENSE)
+[Architecture map](docs/architecture.md) | [Research and design notes](docs/research.md) | [MIT](LICENSE)
